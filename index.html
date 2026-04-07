@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PharmaSim · AI Anatomy Intelligence</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&family=Nunito:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- BACKGROUND LAYERS -->
+<div class="bg-base"></div>
+<div class="bg-aurora"></div>
+<canvas id="particles"></canvas>
+<div class="bg-hex-grid"></div>
+<div class="bg-vignette"></div>
+<div class="scan-line"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-brand">
+    <div class="brand-icon">
+      <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="18" cy="18" r="17" stroke="url(#g1)" stroke-width="1.4"/>
+        <path d="M10 18c0-4.4 3.6-8 8-8s8 3.6 8 8-3.6 8-8 8" stroke="#00e5c8" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M14 13l4 5-4 5M22 13l-4 5 4 5" stroke="#7b6fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="18" cy="18" r="2" fill="#00e5c8"/>
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="36" y2="36">
+            <stop stop-color="#00e5c8"/>
+            <stop offset="1" stop-color="#7b6fff"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+    <div class="brand-copy">
+      <div class="brand-name">PharmaSim</div>
+      <div class="brand-sub">AI · Anatomy Intelligence</div>
+    </div>
+  </div>
+
+  <div class="nav-links">
+    <span class="nav-link active" data-label="01">Overview</span>
+    <span class="nav-link" data-label="02">Anatomy</span>
+    <span class="nav-link" data-label="03">Procedures</span>
+    <span class="nav-link" data-label="04">Simulation</span>
+  </div>
+
+  <div class="nav-right">
+    <div class="live-badge">
+      <div class="live-dot"></div>
+      <span>System Live</span>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero">
+  <div class="hero-eyebrow">
+    <span class="eyebrow-line"></span>
+    <span class="eyebrow-text">Guided Anatomy Simulation Platform</span>
+  </div>
+
+  <h1 class="hero-title">
+    Understand<br>
+    <span class="title-gradient">Human Anatomy</span><br>
+    <span class="title-light">Like Never Before</span>
+  </h1>
+
+  <p class="hero-body">
+    Intelligent AI guidance for pharmacy students — visualize procedures,
+    explore the body in depth, and get answers via voice or text, anytime.
+  </p>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-val">3D</div>
+      <div class="stat-key">Visualisation</div>
+    </div>
+    <div class="stat-div"></div>
+    <div class="stat">
+      <div class="stat-val">NLU</div>
+      <div class="stat-key">AI Powered</div>
+    </div>
+    <div class="stat-div"></div>
+    <div class="stat">
+      <div class="stat-val">24/7</div>
+      <div class="stat-key">Assistance</div>
+    </div>
+  </div>
+</section>
+
+<!-- BOTTOM TICKER -->
+<div class="ticker-bar">
+  <div class="ticker-tag">◈ Live Context</div>
+  <div class="ticker-text" id="typingText"></div>
+</div>
+
+<!-- RIGHT DECO -->
+<div class="deco-right">
+  <div class="deco-dot-grid" id="decoGrid"></div>
+  <div class="deco-lines">
+    <div class="deco-line"></div>
+    <div class="deco-line"></div>
+    <div class="deco-line"></div>
+    <div class="deco-line"></div>
+    <div class="deco-line"></div>
+  </div>
+</div>
+
+<!-- LEFT RING DECO -->
+<div class="ring-deco">
+  <div class="ring r1"></div>
+  <div class="ring r2"></div>
+  <div class="ring r3"></div>
+</div>
+
+<!-- CHAT FAB -->
+<div class="chat-fab" id="chatFab" onclick="toggleChat()">
+  <div class="fab-ripple"></div>
+  <div class="fab-ripple r2"></div>
+  <div class="fab-body">
+    <svg viewBox="0 0 28 28" fill="none" width="28" height="28">
+      <path d="M14 3C7.925 3 3 7.477 3 13c0 2.09.64 4.03 1.74 5.65L3 22l3.96-1.4C8.6 21.5 11.2 22 14 22c6.075 0 11-4.477 11-10S20.075 3 14 3z" fill="url(#fg)" opacity=".9"/>
+      <circle cx="9" cy="13" r="1.4" fill="white"/>
+      <circle cx="14" cy="13" r="1.4" fill="white"/>
+      <circle cx="19" cy="13" r="1.4" fill="white"/>
+      <defs>
+        <linearGradient id="fg" x1="3" y1="3" x2="25" y2="25">
+          <stop stop-color="#00e5c8"/>
+          <stop offset="1" stop-color="#7b6fff"/>
+        </linearGradient>
+      </defs>
+    </svg>
+  </div>
+  <div class="fab-caption">Ask AI</div>
+</div>
+
+<!-- CHAT WINDOW -->
+<div class="chat-win" id="chatWin">
+
+  <!-- HEADER -->
+  <div class="chat-hdr">
+    <div class="hdr-av">
+      <svg viewBox="0 0 30 30" fill="none" width="20" height="20">
+        <circle cx="15" cy="15" r="14" stroke="url(#hg)" stroke-width="1.2"/>
+        <path d="M9 15c0-3.3 2.7-6 6-6s6 2.7 6 6-2.7 6-6 6" stroke="#00e5c8" stroke-width="1.3" stroke-linecap="round"/>
+        <circle cx="15" cy="15" r="2" fill="#00e5c8"/>
+        <defs>
+          <linearGradient id="hg" x1="0" y1="0" x2="30" y2="30">
+            <stop stop-color="#00e5c8"/>
+            <stop offset="1" stop-color="#7b6fff"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <div class="av-dot"></div>
+    </div>
+    <div class="hdr-info">
+      <div class="hdr-name">PharmaSim AI</div>
+      <div class="hdr-status">● online · anatomy expert</div>
+    </div>
+    <div class="hdr-actions">
+      <button class="hdr-btn close-btn" onclick="toggleChat()">
+        <svg viewBox="0 0 16 16" fill="none" width="12" height="12">
+          <path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="chat-body" id="chatBox"></div>
+
+  <!-- FOOTER / INPUT -->
+  <div class="chat-foot">
+    <div class="input-row">
+      <input class="chat-input" id="userInput" placeholder="Ask about anatomy, procedures…" autocomplete="off"/>
+      <button class="icon-btn" id="micBtn" title="Voice">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <rect x="9" y="2" width="6" height="12" rx="3"/>
+          <path d="M5 10a7 7 0 0014 0M12 19v3M9 22h6"/>
+        </svg>
+      </button>
+      <button class="icon-btn send-btn" id="sendBtn" title="Send">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="15" height="15">
+          <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+        </svg>
+      </button>
+    </div>
+    <div class="input-hint">ENTER to send &nbsp;·&nbsp; 🎙 voice input &nbsp;·&nbsp; RASA NLU</div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
